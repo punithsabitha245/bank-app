@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank App</title>
+  <!-- My CSS -->
+  <link rel="stylesheet" href="bnk.css" />
+
+</head>
+<body>
+  <div id="container">
+    <h1>Bank App</h1>
+    <label for="amount">Enter Amount</label>
+    <input type="number" id="amount" placeholder="Amount">
+    <button onclick="transaction('credit')">Credit</button>
+    <button onclick="transaction('debit')">Debit</button>
+    <p>Your Account Balance: Rs. <span id="balance">0</span></p>
+  </div>
+
+  <script>
+    let balance = 0;
+
+    function transaction(type) {
+      const amount = parseFloat(document.getElementById('amount').value);
+      if (isNaN(amount) || amount <= 0) {
+        alert('Enter a valid amount');
+        return;
+      }
+
+      balance = type === 'credit' ? balance + amount : balance - amount;
+      if (balance < 0) alert('Insufficient balance!');
+      document.getElementById('balance').textContent = balance.toFixed(2);
+      document.getElementById('amount').value = '';
+    }
+  </script>
+</body>
+</html>
